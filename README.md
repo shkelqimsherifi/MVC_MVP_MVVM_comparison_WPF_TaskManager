@@ -55,9 +55,6 @@ tests/
 benchmarks/
   PatternComparison.Benchmarks/  Package-free presentation-logic benchmark and CSV export
 docs/
-  ARCHITECTURE.md
-  MANUAL-TEST-PLAN.md
-  VALIDATION-STATUS.md
 ```
 
 ## Run on Windows
@@ -120,7 +117,7 @@ The verification runner covers the shared service and all three presentation imp
 
 ## Final comparative WPF benchmark release (v0.4.8)
 
-This release combines the v0.4.6 production implementation (including the MVVM bulk-reset collection refresh and single selection-restoration path) with the unchanged, uninstrumented WPF comparative benchmark runner and independent-process script from v0.4.3. The separate MVVM diagnostic runner and its launch script are intentionally excluded from this release. Historical diagnostic reports remain in docs/ for research traceability; their measurements must not be merged with the comparative benchmark dataset.
+The separate MVVM diagnostic runner and its launch script are intentionally excluded from this release. Historical diagnostic reports remain in docs/ for research traceability; their measurements must not be merged with the comparative benchmark dataset.
 
 Run the final package from Windows PowerShell 5.1 or PowerShell 7:
 
@@ -132,7 +129,5 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Run-Independen
 Expected output: three fresh Release processes; 1,440 measured observations and 48 summary rows per process; 4,320 raw observations and 144 per-process summary rows across all launches. Each process also records environment metadata and a process log under artifacts\wpf-ui-independent\run-XX\.
 
 The benchmark times programmatically initiated WPF actions through Dispatcher ApplicationIdle. It is not a physical mouse-to-photon or monitor scan-out measurement. Report medians and p95 values, preserve every raw observation, show per-process results as well as pooled summaries, and retain all outliers. Do not interpret the three launches as 4,320 independent process-level replications; samples are nested within three independent process runs.
-
-The v0.4.7.1 diagnostic source was reported by the user as building successfully and passing 5/5 package-free logic checks. This v0.4.8 release removes only the diagnostic runner/entry point and diagnostic launch script; the clean v0.4.8 package still requires a fresh Windows Release build, 5/5 logic-check run, and final comparative benchmark execution before its outputs are treated as final paper evidence.
 
 See docs/FINAL-WPF-BENCHMARK-RELEASE.md and docs/WPF-UI-BENCHMARK.md for the final protocol and interpretation boundary.
